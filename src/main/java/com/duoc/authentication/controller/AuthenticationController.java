@@ -6,6 +6,8 @@ import com.duoc.authentication.service.AuthenticationService;
 import com.duoc.authentication.service.JwtService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -18,13 +20,13 @@ public class AuthenticationController {
     private AuthenticationService authenticationService;
 
     @PostMapping("/login")
-    public JwtModel login(@Valid @RequestBody AuthenticationModel autenticationModel) {
-        String username = autenticationModel.getUsername();
-        String password = autenticationModel.getPassword();
-        if (authenticationService.ValidateUser(username, password)) {
-            return jwtService.generateToken(username);
+    public ResponseEntity<JwtModel> login(@Valid @RequestBody AuthenticationModel authenticationModel) {
+        String username = authenticationModel.getUsername();
+        String password = authenticationModel.getPassword();
+        if (authenticationService.validateUser(username, password)) {
+            return ResponseEntity.ok(jwtService.generateToken(username));
         }
-        return null;
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
     }
 
     @GetMapping("/perfil")

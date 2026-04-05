@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class AuthenticationService {
 
-    public Boolean ValidateUser(String username, String password) {
+    public Boolean validateUser(String username, String password) {
         return username.equals("admin") && password.equals("admin");
     }
 }

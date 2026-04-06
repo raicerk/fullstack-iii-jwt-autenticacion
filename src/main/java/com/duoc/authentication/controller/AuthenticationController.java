@@ -1,6 +1,6 @@
 package com.duoc.authentication.controller;
 
-import com.duoc.authentication.model.AuthenticationModel;
+import com.duoc.authentication.model.UsuariosModel;
 import com.duoc.authentication.model.JwtModel;
 import com.duoc.authentication.service.AuthenticationService;
 import com.duoc.authentication.service.JwtService;
@@ -20,9 +20,9 @@ public class AuthenticationController {
     private AuthenticationService authenticationService;
 
     @PostMapping("/login")
-    public ResponseEntity<JwtModel> login(@Valid @RequestBody AuthenticationModel authenticationModel) {
-        String username = authenticationModel.getUsername();
-        String password = authenticationModel.getPassword();
+    public ResponseEntity<JwtModel> login(@Valid @RequestBody UsuariosModel usuariosModel) {
+        String username = usuariosModel.getUsername();
+        String password = usuariosModel.getPassword();
         if (authenticationService.validateUser(username, password)) {
             return ResponseEntity.ok(jwtService.generateToken(username));
         }

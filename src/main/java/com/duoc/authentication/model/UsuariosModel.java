@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class AuthenticationModel {
+public class UsuariosModel {
 
     @NotBlank(message = "El nombre de usuario es obligatorio")
     private String username;
